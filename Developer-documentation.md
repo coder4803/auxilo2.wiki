@@ -12,11 +12,10 @@ Core component consists of several sub components.
 5. State handler
 
 # User interface
-Auxilo II has multiple user interface components.
+Auxilo II has different user interface components.
 
 1. Web UI
 2. Console UI
-3. Configuration tool
 
 # Tools
 There are few tools for both developers and end-users.
