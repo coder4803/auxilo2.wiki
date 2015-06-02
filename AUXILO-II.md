@@ -1,6 +1,8 @@
 #Overview
 Auxilo II is open source smart home automation system for technical and non-technical people.
 
+**Note that Auxilo II is in its early development state so this wiki has valuable information only for developers.**
+
 #Content of the wiki
 
 1. Setting up system
