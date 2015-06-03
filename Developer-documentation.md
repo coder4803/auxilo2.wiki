@@ -16,9 +16,9 @@ Auxilo II has different user interface components.
 
 1. Web UI
 2. Console UI
+3. A-Tool
 
 # Tools
-There are few tools for both developers and end-users.
+There are few tools for developers.
 
 1. Message tool
-2. A-Tool
