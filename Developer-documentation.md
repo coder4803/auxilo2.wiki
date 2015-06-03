@@ -5,7 +5,7 @@ Auxilo II consists of several components. Those components are described in pict
 #Core
 Core component consists of several sub components.
 
-1. Configuration handler
+1. [Configuration handler](https://github.com/coder4803/auxilo2/wiki/Configuration-handler)
 2. Interface
 3. Signal generator
 4. Signal handler
