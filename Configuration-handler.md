@@ -1,7 +1,5 @@
 Configuration handler is used to provide centralized place for all configurations in the system. There are of course some exceptions — signal handler and state holder have their own extra configuration files.
 
-Configuration handler has two configuration files: _coreconf.xml_ and _deviceconf.xml_. _coreconf.xml_ contains parameters for core components. _deviceconf.xml_ contains parameters for external devices and components outside the core.
-
 # Architecture
 Below is an UML diagram of configuration manager application.
 
@@ -19,6 +17,8 @@ Configuration handler sends following messages.
 * ConfResponseMessage
 
 # Configuration files
+Configuration handler has two configuration files: _coreconf.xml_ and _deviceconf.xml_. _coreconf.xml_ contains parameters for core components. _deviceconf.xml_ contains parameters for external devices and components outside the core.
+
 ## coreconf.xml
 Core configuration file contains parameters for all core components. Detailed list of parameters is described on components documentation page. This page only describes format of core configuration file.
 
