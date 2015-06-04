@@ -4,6 +4,11 @@ State holder takes care of storing all states of the whole system. These states 
 * Temperature of living room
 * Number of residents in a room
 
+# Architecture
+...Architecture diagram goes here...
+
+...Description goes here...
+
 # Messages
 ## Input
 State holder listens for following messages (Name of group name constant is in brackets).
