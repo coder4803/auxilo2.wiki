@@ -18,5 +18,13 @@ State holder listens for following messages (Name of group name constant is in b
 
 ## Output
 State holder sends following messages
-* SetStateAckMessage
-* StateResponseMessage
+* [SetStateAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstateackmessage.h)
+* [StateResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/stateresponsemessage.h)
+
+# Configuration
+## General parameters
+Below is a list of parameters that can be used to configure State holder. Parameters are defined _coreconfig.xml_ that is managed by Configuration handler.
+
+...Table goes here...
+
+## State configurations
