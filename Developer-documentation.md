@@ -9,7 +9,7 @@ Core component consists of several sub components.
 2. Interface
 3. Signal generator
 4. Signal handler
-5. State handler
+5. [State holder](https://github.com/coder4803/auxilo2/wiki/State-holder)
 
 # User interface
 Auxilo II has different user interface components.
