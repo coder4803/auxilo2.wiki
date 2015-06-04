@@ -7,7 +7,7 @@ Below is an UML diagram of configuration manager application.
 
 ...Short description of the picture goes here...
 
-# Message groups
+# Messages
 ## Input
 Configuration handler listens for following messages. Name of group name constant is in brackets.
 * ConfRequestMessage (CONF_REQUEST_GROUP)
