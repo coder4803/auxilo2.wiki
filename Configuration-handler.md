@@ -20,7 +20,7 @@ Configuration handler sends following messages.
 Configuration handler has two configuration files: _coreconf.xml_ and _deviceconf.xml_. _coreconf.xml_ contains parameters for core components. _deviceconf.xml_ contains parameters for external devices and components outside the core.
 
 ## coreconf.xml
-Core configuration file contains parameters for all core components. Detailed list of parameters is described on components documentation page. This page only describes format of core configuration file.
+Core configuration file contains parameters for all core components. This page only describes format of core configuration file. Detailed list of parameters is described on components documentation page.
 
 Below is an example of coreconf.xml which explains the format.
 ```
