@@ -2,7 +2,7 @@ Auxilo II consists of several components. Those components are described in pict
 
 ...main architecture diagram goes here...
 
-# Core
+# Core components
 Core component consists of several sub components.
 
 1. [Configuration handler](https://github.com/coder4803/auxilo2/wiki/Configuration-handler)
@@ -11,7 +11,13 @@ Core component consists of several sub components.
 4. Signal handler
 5. [State holder](https://github.com/coder4803/auxilo2/wiki/State-holder)
 
-# User interface
+# Plugins
+There are different plugin types which can be used to extend Auxilo II functionality.
+
+1. Connection
+2. Protocol
+
+# User interfaces
 Auxilo II has different user interface components.
 
 1. Web UI
