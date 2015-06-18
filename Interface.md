@@ -12,8 +12,27 @@ Interface is a gateway between core and other components and devices. System can
 
 # Messages
 ## Input
+Interface application listens for one group. Name of group name constant is in brackets.
+* ConfResponseMessage (Fix this)
+
+Each device listens for following groups. Group names have device name as a prefix. Name of group name constant is in brackets.
+* [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) (CONF_RESPONSE_POST_FIX)
+* [StateResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/stateresponsemessage.h) (STATE_RESPONSE_POST_FIX)
+* [SignalMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalmessage.h) (SIGNAL_POST_FIX)
+* [StateChangedMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/statechangedmessage.h) (STATE_CHANGED_POST_FIX)
+* [SignalAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalackmessage.h) (SIGNAL_ACK_POST_FIX)
+* [SetStateAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstateackmessage.h) (SET_STATE_ACK_POST_FIX)
 
 ## Output
+Interface application sends following messages.
+* [ConfRequestMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confrequestmessage.h)
+
+Each device sends following messages.
+* [ConfRequestMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confrequestmessage.h)
+* [RequestStateMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/requeststatemessage.h)
+* [SetStateMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstatemessage.h)
+* [SignalMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalmessage.h)
+* [LogMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/logmessage.h)
 
 # Configuration
 Each instance of interface application has own feature element in coreconfig.xml. Each feature element can contain one or more elements that each describes a device connection. Each device connection element must contain connection and protocol elements. Those elements contain parameters for actual connection and protocol. Below is an example.
