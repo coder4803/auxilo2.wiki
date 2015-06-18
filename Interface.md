@@ -18,8 +18,8 @@ Interface application listens for one group. Name of group name constant is in b
 Each device listens for following groups. Group names have device name as a prefix. Name of group name constant is in brackets.
 * [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) (CONF_RESPONSE_POST_FIX)
 * [StateResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/stateresponsemessage.h) (STATE_RESPONSE_POST_FIX)
-* [SignalMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalmessage.h) (SIGNAL_POST_FIX)
-* [StateChangedMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/statechangedmessage.h) (STATE_CHANGED_POST_FIX)
+* [SignalMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalmessage.h) ([SIGNAL_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L52))
+* [StateChangedMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/statechangedmessage.h) ([STATE_CHANGED_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L59))
 * [SignalAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalackmessage.h) (SIGNAL_ACK_POST_FIX)
 * [SetStateAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstateackmessage.h) (SET_STATE_ACK_POST_FIX)
 
