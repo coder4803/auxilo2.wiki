@@ -74,3 +74,17 @@ Example defines parameters for one instance of interface application named _main
 In the example _webui_ uses tcpserver connection type and listens for port 5000. It uses _protocol_ named _webui_. This protocol type doesn't require other parameters.
 
 Socket1 uses UDP communication and listens packets sent to port 10000. It also defines that packets are sent to 10000@192.168.0.101. Socket1 is defined to use _protocol_ named _orvibosockets20_. Device's MAC address and two optional parameters are also defined.
+
+#Command line parameters
+In order to run interface application, name of the interface must be given with --feature flag. Name is used to request parameters from configuration manager so feature with that name must exist in coreconfig.xml. In example below name is set as _station1_.
+```
+./interface --feature station1
+```
+
+Table below describes all possible command line parameters.
+
+Name | Description | Example
+--- | --- | ---
+-v | Prints also all debug and warning messages. |
+--server | Defines Message broker server address. | --server 192.168.0.115
+--feature | Defines which configuration set is used from coreconfig.xml. | --feature station1
