@@ -10,11 +10,11 @@ Below is an UML diagram of configuration manager application.
 # Messages
 ## Input
 Configuration handler listens for following messages. Name of group name constant is in brackets.
-* ConfRequestMessage (CONF_REQUEST_GROUP)
+* [ConfRequestMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confrequestmessage.cpp) (CONF_REQUEST_GROUP)
 
 ## Output
 Configuration handler sends following messages.
-* ConfResponseMessage
+* [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h)
 
 # Configuration files
 Configuration handler has two configuration files: _coreconf.xml_ and _deviceconf.xml_. _coreconf.xml_ contains parameters for core components. _deviceconf.xml_ contains parameters for external devices and components outside the core.
