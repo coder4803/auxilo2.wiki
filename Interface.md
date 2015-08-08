@@ -13,7 +13,7 @@ Interface is a gateway between core and other components and devices. System can
 # Messages
 ## Input
 Interface application listens for one group. Name of group name constant is in brackets.
-* ConfResponseMessage (**Fix this**)
+* ConfResponseMessage ([INTERFACE_CONF_RESPONSE_GROUP](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L67))
 
 Each device listens for following groups. Group names have device name as a prefix. Name of group name constant is in brackets.
 * [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) (CONF_RESPONSE_POST_FIX)
@@ -38,5 +38,39 @@ Each device sends following messages.
 Each instance of interface application has own feature element in coreconfig.xml. Each feature element can contain one or more elements that each describes a device connection. Each device connection element must contain connection and protocol elements. Those elements contain parameters for actual connection and protocol. Below is an example.
 
 ```
-Example...
+<features>
+  <feature name="mainstation">
+    
+    <webui>
+      <connection>
+        <parameter name="type" value="tcpserver" />
+        <parameter name="localPort" value="5000" />
+      </connection>
+      <protocol>
+        <parameter name="type" value="webui" />
+      </protocol>
+    </webui>
+
+    <socket1>
+      <connection>
+        <parameter name="type" value="udp" />
+        <parameter name="localPort" value="10000" />
+        <parameter name="remotePort" value="10000" />
+        <parameter name="remoteIpAddress" value="192.168.0.101" />
+      </connection>
+      <protocol>
+        <parameter name="type" value="orvibosockets20" />
+        <parameter name="mac" value="accf234bb366" />
+        <parameter name="stateName" value="bedroom.light" />
+        <parameter name="sendToggleSignal" value="true" />
+      </protocol>
+    </socket1>
+
+  </feature>
+</features>
 ```
+Example defines parameters for one instance of interface application named _mainstation_. This instance handles two devices which are named _webui_ and _socket1_. Each device must contain _connection_ and _protocol_ elements that define protocol and connection used by the device. _Connection_ and _protocol_ elements must both contain at least parameter element named _type_ which defines _connection_ or _protocol_ type. Other required parameter elements depend on _protocol_ or _communication_ in use.
+
+In the example _webui_ uses tcpserver connection type and listens for port 5000. It uses _protocol_ named _webui_. Protocol doesn't require other parameters.
+
+Socket1 uses UDP communication and listens packets sent to port 10000. It also defines that packets are sent to 1000@192.168.0.101. Socket1 is defined to use _protocol_ named orvibosockets20. Device's MAC address and two optional parameters are also defined.
