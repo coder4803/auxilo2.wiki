@@ -79,3 +79,13 @@ param2
 settings.param3
 settings.advanced.param4
 ```
+
+#Command line parameters
+Possible command line parameters are described in table below.
+
+Name | Description | Example
+--- | --- | ---
+-v | Enable debug and warning messages. |
+--core | Set core configuration file. | --core ../myparams/coreconfig.xml
+--device | Set device configuartion file. | --device ../myparams/deviceconfig.xml
+--server | Set MessageBroker server address. | --server 192.168.1.115
