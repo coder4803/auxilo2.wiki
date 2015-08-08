@@ -54,7 +54,7 @@ Each _state_ element defines one state. Mandatory parameters are defined in tabl
 Attribute | Type | Unit | Possible values | Description
 --- | --- | --- | --- | ---
 name | string | | | Defines state name. This is used by scripts and devices when referring to this state.
-type | string | | [See state types](#State types) | Defines state type. State type defines what kind of values state can store.
+type | string | | [See state types](#state-types) | Defines state type. State type defines what kind of values state can store.
 
 State element can also have following optional attributes.
 
@@ -90,7 +90,7 @@ name | string | | | Name of the signal.
 ### Other elements
 State element can also contain other elements depending on state type. See **State types** for more info.
 
-## State types
+## State types <a id="state-types"></a>
 This section describes different state types in detail.
 
 ### boolean
