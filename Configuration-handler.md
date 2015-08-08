@@ -17,12 +17,12 @@ Configuration handler sends following messages.
 * [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h)
 
 # Configuration files
-Configuration handler has two configuration files: _coreconf.xml_ and _deviceconf.xml_. _coreconf.xml_ contains parameters for core components. _deviceconf.xml_ contains parameters for external devices and components outside the core.
+Configuration handler has two configuration files: _coreconfig.xml_ and _deviceconfig.xml_. _coreconfig.xml_ contains parameters for core components. _deviceconfig.xml_ contains parameters for external devices and components outside the core.
 
-## coreconf.xml
+## coreconfig.xml
 Core configuration file contains parameters for all core components. This page only describes format of core configuration file. Detailed list of parameters is described on components documentation page.
 
-Below is an example of coreconf.xml which explains the format.
+Below is an example of coreconfig.xml which explains the format.
 ```
 <features>
   <feature name="feature1">
@@ -52,7 +52,7 @@ group1.group2_2.param4
 
 Group names are included before parameter name and separated with '.'.
 
-## deviceconf.xml
+## deviceconfig.xml
 Device configuration file contains parameters for all components and devices outside the core. File format is described below.
 
 ```
