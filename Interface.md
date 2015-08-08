@@ -71,6 +71,6 @@ Each instance of interface application has own feature element in coreconfig.xml
 ```
 Example defines parameters for one instance of interface application named _mainstation_. This instance handles two devices which are named _webui_ and _socket1_. Each device must contain _connection_ and _protocol_ elements that define protocol and connection used by the device. _Connection_ and _protocol_ elements must both contain at least parameter element named _type_ which defines _connection_ or _protocol_ type. Other required parameter elements depend on _protocol_ or _communication_ in use.
 
-In the example _webui_ uses tcpserver connection type and listens for port 5000. It uses _protocol_ named _webui_. Protocol doesn't require other parameters.
+In the example _webui_ uses tcpserver connection type and listens for port 5000. It uses _protocol_ named _webui_. This protocol type doesn't require other parameters.
 
 Socket1 uses UDP communication and listens packets sent to port 10000. It also defines that packets are sent to 10000@192.168.0.101. Socket1 is defined to use _protocol_ named _orvibosockets20_. Device's MAC address and two optional parameters are also defined.
