@@ -17,7 +17,7 @@ State holder listens for following messages (Name of group name constant is in b
 * [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) ([CONF_RESPONSE_GROUP](https://github.com/coder4803/auxilo2/blob/master/source/core/stateholder/stateholder.h#L83))
 
 ## Output
-State holder sends following messages
+State holder sends following messages:
 * [SetStateAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstateackmessage.h)
 * [StateResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/stateresponsemessage.h)
 
@@ -27,7 +27,7 @@ There is one general parmeter that can be used to configure State holder. Parame
 
 * **confPath** - Defines location of state configuration file.
   * Type: string
-  * Default value: ../parameters/stateholder.xml
+  * Default value: "../parameters/stateholder.xml"
 
 ## State configurations
 All system states are defined in stateholder.xml file (name can be changed in coreconfig.xml). Below is an example of stateholder.xml.
@@ -54,7 +54,7 @@ Each _state_ element defines one state. Mandatory parameters are defined in tabl
 Attribute | Type | Unit | Possible values | Description
 --- | --- | --- | --- | ---
 name | string | | | Defines state name. This is used by scripts and devices when referring to this state.
-type | string | | [See state types](#state-types) | Defines state type. State type defines what kind of values state can store.
+type | string | | See [state types](#state-types) | Defines state type. State type defines what kind of values state can store.
 
 State element can also have following optional attributes.
 
@@ -88,13 +88,13 @@ Attribute | Type | Unit | Possible values | Description
 name | string | | | Name of the signal.
 
 ### Other elements
-State element can also contain other elements depending on state type. See **State types** for more info.
+State element can also contain other elements depending on state type. See [state types](#state-types) for more info.
 
 <a name="state-types"></a>
 ## State types
-This section describes different state types in detail.
+Right now there are only two state types but more will be coming. This section describes different state types in detail.
 
-### boolean
+### Boolean
 Boolean state can have two values: true or false. Default value can be set with default-element inside state element.
 Example:
 ```
@@ -103,11 +103,11 @@ Example:
 </state>
 ```
 
-### integer
+### Integer
 Integer state can contain any signed 64-bit whole number (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807). Default value can be set with default-element inside state element.
 Example:
 ```
-<state name="livingroom.temperature" type="boolean">
-  <default>21</default>
+<state name="livingroom.brightness" type="integer">
+  <default>300</default>
 </state>
 ```
