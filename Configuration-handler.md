@@ -88,4 +88,4 @@ Name | Description | Example
 -v | Enable debug and warning messages. |
 --core | Set core configuration file. | --core ../myparams/coreconfig.xml
 --device | Set device configuartion file. | --device ../myparams/deviceconfig.xml
---server | --server | Defines Message broker server address. Default address is local host (127.0.0.1). | --server 192.168.1.115
+--server | Defines Message broker server address. Default address is local host (127.0.0.1). | --server 192.168.1.115
