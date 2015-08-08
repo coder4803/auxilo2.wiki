@@ -23,7 +23,7 @@ State holder sends following messages:
 
 # Configuration
 ## General parameters
-There is one general parmeter that can be used to configure State holder. Parameter is defined in _coreconfig.xml_ which is managed by Configuration handler.
+There is one general parameter that can be used to configure State holder. Parameter is defined in _coreconfig.xml_ which is managed by Configuration handler.
 
 * **confPath** - Defines location of state configuration file.
   * Type: string
