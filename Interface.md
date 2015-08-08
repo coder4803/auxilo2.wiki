@@ -73,4 +73,4 @@ Example defines parameters for one instance of interface application named _main
 
 In the example _webui_ uses tcpserver connection type and listens for port 5000. It uses _protocol_ named _webui_. Protocol doesn't require other parameters.
 
-Socket1 uses UDP communication and listens packets sent to port 10000. It also defines that packets are sent to 1000@192.168.0.101. Socket1 is defined to use _protocol_ named orvibosockets20. Device's MAC address and two optional parameters are also defined.
+Socket1 uses UDP communication and listens packets sent to port 10000. It also defines that packets are sent to 10000@192.168.0.101. Socket1 is defined to use _protocol_ named orvibosockets20. Device's MAC address and two optional parameters are also defined.
