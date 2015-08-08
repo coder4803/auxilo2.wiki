@@ -86,5 +86,5 @@ Table below describes all possible command line parameters.
 Name | Description | Example
 --- | --- | ---
 -v | Prints also all debug and warning messages. |
---server | Defines Message broker server address. | --server 192.168.0.115
+--server | --server | Defines Message broker server address. Default address is local host (127.0.0.1). | --server 192.168.1.115
 --feature | Defines which configuration set is used from coreconfig.xml. | --feature station1
