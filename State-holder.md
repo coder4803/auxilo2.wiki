@@ -26,7 +26,7 @@ State holder sends following messages
 There is one general parmeter that can be used to configure State holder. Parameter is defined in _coreconfig.xml_ which is managed by Configuration handler.
 
 * **confPath** - Defines location of state configuration file.
-  * Type: String
+  * Type: string
   * Default value: ../parameters/stateholder.xml
 
 ## State configurations
@@ -35,12 +35,13 @@ All system states are defined in stateholder.xml file (name can be changed in co
 <stateholder>
   <state name="bedroom.light" type="boolean" persisted="true">
     <default>false</default>
-    <device label="state" updateInterval="3">bedroom_light</device>
-    <device label="bedroom.light" updateInterval="3">webui</device>
+    <device name="bedroom_light" label="state" updateInterval="3" />
+    <device name="webui" updateInterval="2" />
   </state>
   <state name="bedroom.temperature" type="integer">
     <default>42</default>
-    <device label="temperature" updateInterval="30">thermostat</device>
+    <device name="thermostat" label="temperature" updateInterval="30" />
+    <signal name="temperatureCheck" />
   </state>
 </stateholder>
 ```
@@ -50,38 +51,62 @@ All states must be defined inside stateholder element. Below is detailed descrip
 ### State element
 Each _state_ element defines one state. Mandatory parameters are defined in table below.
 
-Attribute | Type | Possible values | Description
---- | --- | --- | ---
-name | String | | Defines state name. This is used by scripts and devices when referring to this state.
-type | String | see state types | Defines state type. State type defines what kind of values state can store.
+Attribute | Type | Unit | Possible values | Description
+--- | --- | --- | --- | ---
+name | string | | | Defines state name. This is used by scripts and devices when referring to this state.
+type | string | | [See state types](#State types) | Defines state type. State type defines what kind of values state can store.
 
 State element can also have following optional attributes.
 
-Attribute | Type | Possible values | Description
---- | --- | --- | ---
-persisted | boolean | true / false | Defines if value should be written on disk so it is stored also over reboot. Default value is false.
+Attribute | Type | Unit | Possible values | Description
+--- | --- | --- | --- | ---
+persisted | boolean | | true / false | Defines if value should be written on disk so it is stored also over reboot. Default value is false.
 
 ### Device element
 Every state element can contain one or more device elements. Device element is used to link state to physical device state. There must be one device element for each physical device.
 
 Device element must contain following attributes.
 
-Attribute | Type | Possible values | Description
---- | --- | --- | ---
-label | String | | Defines state name on physical device. In future, this attribute will be optional and state name is used as default value.
+Attribute | Type | Unit | Possible values | Description
+--- | --- | --- | --- | ---
+name | string | | | Name of the device to link.
 
 Device element can contain also following optional attributes.
 
-Attribute | Type | Possible values | Description
---- | --- | --- | ---
-updateInterval | Integer | | Defines how often physical device state is tried to update if state change is not acknowledged.
+Attribute | Type | Unit | Possible values | Description
+--- | --- | --- | --- | ---
+label | string | | | Defines state name on physical device. Default value is same as state name.
+updateInterval | integer | s | | Defines how often physical device state is tried to update if state change is not acknowledged. Default value is 5.
+
+### Signal element
+State elements can contain also signal elements which can be used to run scripts when state value is changed. Signal is triggered when state value is set (whether the value changes or not). Emitted signal will have two parameters. First parameter is state's new value and second is it's value before set.
+
+Signal element has one mandatory attribute which is described in table below.
+
+Attribute | Type | Unit | Possible values | Description
+--- | --- | --- | --- | ---
+name | string | | | Name of the signal.
 
 ### Other elements
-State element can contain also other elements depending on state type. See **State types** for more info.
+State element can also contain other elements depending on state type. See **State types** for more info.
 
 ## State types
 This section describes different state types in detail.
 
 ### boolean
+Boolean state can have two values: true or false. Default value can be set with default-element inside state element.
+Example:
+```
+<state name="door.locked" type="boolean">
+  <default>true</default>
+</state>
+```
 
 ### integer
+Integer state can contain any signed 64-bit whole number (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807). Default value can be set with default-element inside state element.
+Example:
+```
+<state name="livingroom.temperature" type="boolean">
+  <default>21</default>
+</state>
+```
