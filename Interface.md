@@ -13,7 +13,7 @@ Interface is a gateway between core and other components and devices. System can
 # Messages
 ## Input
 Interface application listens for one group. Name of group name constant is in brackets.
-* ConfResponseMessage ([INTERFACE_CONF_RESPONSE_GROUP](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L67))
+* [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) ([INTERFACE_CONF_RESPONSE_GROUP](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L67))
 
 Each device listens for following groups. Group names have device name as a prefix. Name of group name constant is in brackets.
 * [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) (CONF_RESPONSE_POST_FIX)
