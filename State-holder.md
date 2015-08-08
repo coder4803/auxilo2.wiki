@@ -90,7 +90,7 @@ name | string | | | Name of the signal.
 ### Other elements
 State element can also contain other elements depending on state type. See **State types** for more info.
 
-## State types <a id="state-types"></a>
+## State types <a name="state-types"></a>
 This section describes different state types in detail.
 
 ### boolean
