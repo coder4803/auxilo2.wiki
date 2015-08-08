@@ -111,3 +111,11 @@ Example:
   <default>300</default>
 </state>
 ```
+
+#Command line parameters
+Possible command line parameters are defined in table below.
+
+Name | Description | Example
+--- | --- | ---
+-v | Prints also all debug and warning messages. |
+--server | Defines Message broker server address. Default address is local host (127.0.0.1). | --server 192.168.1.115
