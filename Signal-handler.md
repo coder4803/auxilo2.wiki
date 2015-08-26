@@ -1,0 +1,1 @@
+This page describes Signal handler's configuration, plugin interfaces and configuration.
