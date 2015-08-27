@@ -48,3 +48,37 @@ Argument | Description | Default behaviour | Example
 --server | Set Message broker server address. | Defaults to local host (127.0.0.1) | --server 192.168.1.115
 --ui | Use custom user interface (UI-plugin). | Built-in simple console-ui is used. | --ui graphic
 -h (--help) | Show instructions. | No instructions are showed. |
+
+
+# Plugins
+
+Signal handler offers two plugin interfaces to extend functionality: UI-plugins and script interpreter plugin.
+
+## UI-plugins
+Signal handler appearance may be customized with UI-plugins (User Interface). UI-plugins must provide implementation for abstract interfaces listed in the table below.
+
+Interface | Description | Path
+--- | --- | ---
+SignalHandler::UiPlugin | Interface for the UI-plugin root object. The root object is responsiple for creating the ViewInterface object and an appropriate instance of QCoreApplication. | not confirmed yet
+SignalHandler::ViewInterface | Interface for printing text. | Not confirmed yet
+
+Both interface implementations must naturally provide implementation for all of the base class's abstract methods. Method specifications including pre- and postconditions are documented in the interface class header files. One could also use Doxygen to generate more readable documentation. There are some additional requirements for the UiPlugin interface implementation. These are specified in the following chapter.
+
+### Requirements for the SignalHandler::UiPlugin implementation
+Since signal handler uses the QPluginLoader to load plugins, plugin root class implementation must follow QtPlugin rules. In practice this means:
+
+1. The implementation class must inherit the QObject. Then it also needs to use the Q_OBJECT macro at the beginning of the class definition.
+2. The class must define QtPlugin metadata at the begining of the class definition using the Q_PLUGIN_METADATA macro. Metadata contains at liest the plugin interface identifier (IID). This unique identifier is defined in uiplugin.hh as the SIGNALHANDLER_UIPLUGIN_IID macro.
+3. All realized interfaces that are registered to the Qt Meta Object System must be listed with the Q_INTERFACES macro at the beginning of the class class definition. The SignalHandler::UiPlugin interface is a registered interface, so at liest it must be listed.
+
+See the [graphicaluiplugin.hh](https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/plugins/GraphicUI/graphicaluiplugin.hh) and [graphicaluiplugin.cc](https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/plugins/GraphicUI/graphicaluiplugin.cc) for an example of a SignalHandler::UiPlugin implementation.
+
+### Naming conventions and deploying UI-plugins
+Signal handler can find UI-plugins only from path: `build/plugins/userinterfaces/signalhandler`. This must be the destination folder for the plugin binary file.
+
+Signal handler expects the UI-plugin's binary file to follow the pattern:
+`ui<plugin_name> + system dependent specifiers`. For example on Linux, for an UI-plugin named 'graphic', binary file name would be `libuigraphic.so`.
+
+If you are using QMake to compile your plugin-project, these requirements can be met most easily by setting the DESTDIR and TARGET parameters in the qt-project file. Since the compilation result is a plugin, you also need to add 'plugin' to the CONFIG parameters and set TEMPLATE as 'lib'. You also need to make your compiler support c++11 adding 'c++11' to the CONFIG parameters. See [GraphicalUI.pro](https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/plugins/GraphicUI/GraphicUI.pro) for an example.
+
+Once you have implemented your UI-plugin and compiled it into the correct directory with an appropriate name, you can deploy the custom UI giving its name as a commandline parameter --ui (See chapter Commandline arguments).
