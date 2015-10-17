@@ -1,0 +1,1 @@
+This document describes the signal genearator core application.
