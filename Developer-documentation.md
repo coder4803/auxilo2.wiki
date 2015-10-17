@@ -7,7 +7,7 @@ Core component consists of several sub components.
 
 1. [Configuration handler](https://github.com/coder4803/auxilo2/wiki/Configuration-handler)
 2. [Interface](https://github.com/coder4803/auxilo2/wiki/Interface)
-3. Signal generator
+3. [Signal generator](https://github.com/coder4803/auxilo2/wiki/Signal-generator)
 4. [Signal handler](https://github.com/coder4803/auxilo2/wiki/Signal-handler)
 5. [State holder](https://github.com/coder4803/auxilo2/wiki/State-holder)
 
