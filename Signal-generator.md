@@ -11,3 +11,14 @@ Argument | Description | Default behaviour | Example
 --help | Print instructions and exit. | Instructions are not printed. |
 
 
+# Commands during execution
+Following commands are accepted in default console user interface. They may not be present in UI-plugin implementations.
+
+Command | Description
+---|---
+events | Show the whole event table.
+list | Show next occuring events.
+quit | Quit program.
+help | Show commandlist.
+
+
