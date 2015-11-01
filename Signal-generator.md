@@ -1,7 +1,7 @@
 This document describes the signal genearator core application.
 
 # Events
-Signal generation requests are called events in this documentation. Events are stored in a persistent SQLite-database named signalGenerator.db. The database is created in signal generator's execution path. The database contains the 'events' table, which is defined as follows:
+Signal generation requests are called events in this documentation. Events are stored in a persistent SQLite-database named signalGenerator.db. The database is automatically created in signal generator's execution path. The database contains the 'events' table, which is defined as follows:
 ```
 CREATE TABLE IF NOT EXISTS events(
   id         INTEGER    PRIMARY KEY,
@@ -80,4 +80,7 @@ list | Show next occuring events.
 quit | Quit program.
 help | Show commandlist.
 
+# Plugin interfaces
+Signal generator has one plugin interface: SignalGenerator::UiPlugin. This can be used to implement custom user interfaces. To implement an UI-plugin, one must create the implementation for the plugin interface, compile it as a shared library and save the binary in the build-directory in sub-directory plugins/userinterfaces/signalgenerator.
 
+The binary-file's name must follow the pattern: ui+plugin_name+environment-dependent specifiers. For example, the binary-file of an ui-plugin named "graphic" would be "libuigraphic.so" in Linux-systems. After this, custom UI can be used giving a commandline argument "--ui plugin_name" (For example: --ui graphic).
