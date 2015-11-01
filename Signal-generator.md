@@ -1,5 +1,32 @@
 This document describes the signal genearator core application.
 
+# Events
+Signal generation requests are called events in this documentation. Events are stored in a persistent SQLite-database named signalGenerator.db. The database is created in signal generator's execution path. The database contains the 'events' table, which is defined as follows:
+```
+CREATE TABLE IF NOT EXISTS events(
+  id         INTEGER    PRIMARY KEY,
+  signal     TEXT       NOT NULL,
+  timestamp  TEXT       NOT NULL,
+  interval   TEXT,
+  repeat     INTEGER,
+  static     INTEGER    NOT NULL,
+  UNIQUE(signal, timestamp, interval, repeat)
+);
+```
+The attributes in table are:
+
+Attribute | Description
+---|---
+id | Event's unique identifier. This is only an implementation detail.
+signal | Signal name associated with the event.
+timestamp | Event's first time of occurance. Format is "yyyy-MM-dd hh:mm:ss".
+interval | Time interval between repetive events.
+repeat | Number of times the event is to be repeated.
+static | Is the event a static event (1) or dynamic event (0)
+
+There are two kinds of events: static and dynamic events. Static events are determined by signal generator's configuration and are cleared at program startup. Dynamic events can be added sending EventMessages in group 'signalGenerator'. Dynamic events can be cleared with commandline argument --cleardb.
+
+
 # Configuration
 Signal generator requests its configuration parameters from Confmanager at program startup. Signal generator requests parameters using feature name 'signalGenerator'. Confmanager holds path to xml-file listing signal generator's static events. Signal generator expects responce message in group 'SignalGeneratorConf'. Signal generator's configuration can be changed on runtime any time later sending a new response message in the same group.
 
