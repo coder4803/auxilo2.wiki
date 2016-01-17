@@ -67,6 +67,8 @@ Argument | Description | Default behaviour | Example
 -v | Verbose mode: show debug and warning messages. | Non-verbose mode | 
 --cleardb | Clear all previous events including dynamic events. | Only static events are cleared | 
 --ui | Use custom ui specified in the following argument (see UI-plugins). | Default console-UI is used. | --ui graphic 
+--address | Set server address | Local host (127.0.0.1) | --address 123.123.123.123
+--port | Set server port | Default port (13803) is used. | --port 12345
 --help | Print instructions and exit. | Instructions are not printed. |
 
 
