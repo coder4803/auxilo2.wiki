@@ -1,8 +1,18 @@
 Protocol plugin has two interfaces. One is for communicating with Auxilo core and the other is for communicating with communication plugin.
 
-# Interface to core
+# Interface to Auxilo core
 
-This chapter describes interface to Auxilo core.
+This chapter describes interface between protocol plugin and Auxilo core.
+
+**Core -> protocol**  
+[Handling parameter message](#handling-parameter-message)  
+[Handling state response messages](#handling-state-response-messages)  
+[Handling signal messages from core](#handling-signal-messages-from-core)  
+[Handling state change messages from core](#handling-state-change-messages-from-core)  
+[Handling signal acknowledge messages from core](#handling-signal-acknowledge-messages-from-core)  
+[Handling set state acknowledge messages](#handling-set-state-acknowledge-messages)
+
+**Core <- protocol**  
 
 ## Handling parameter message
 ```
@@ -107,3 +117,11 @@ void MyProtocolPlugin::handleSetStateAck(Utils::SetStateAckMessage::Result resul
    // Example code here
 }
 ```
+
+# Interface to communication protocol
+
+This chapter describes interface between protocol and communication plugin.
+
+**Protocol -> communication**  
+
+**Protocol <- communication**  
