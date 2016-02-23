@@ -73,9 +73,37 @@ void MyProtocolPlugin::handleStateChange(const QString& label,
    // Example code here
 }
 ```
-## Handling signal-ack messages from core
+## Handling signal acknowledge messages from core
 ```
 void handleSignalAck(Utils::SignalAckMessage::Result result,
                      quint32 ackId);
 ```
 **Parameters:**  
+1. _result:_ Result of handling signal.  
+2. _ackId:_ Acknowledge id of handled signal.
+
+**Example:**
+```
+void MyProtocolPlugin::handleSignalAck(Utils::SignalAckMessage::Result result,
+                                       quint32 ackId)
+{
+   // Example code here
+}
+```
+## Handling set state acknowledge messages
+```
+void handleSetStateAck(Utils::SetStateAckMessage::Result result,
+                       quint32 ackId);
+```
+**Parameters:**  
+1. _result:_ Result of set state message handling.  
+2. _ackId:_ Acknowledge id of set state message.
+
+**Example:**
+```
+void MyProtocolPlugin::handleSetStateAck(Utils::SetStateAckMessage::Result result,
+                                         quint32 ackId)
+{
+   // Example code here
+}
+```
