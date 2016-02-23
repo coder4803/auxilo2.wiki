@@ -1,0 +1,81 @@
+Protocol plugin has two interfaces. One is for communicating with Auxilo core and the other is for communicating with communication plugin.
+
+# Interface to core
+
+This chapter describes interface to Auxilo core.
+
+## Handling parameter message
+```
+void handleParameters(const Utils::ParameterSet& parameters);
+```
+**Parameters:**  
+1. _parameters:_ Set of received parameters.
+
+**Example:**
+```
+void MyProtocolPlugin::handleParameters(const Utils::ParameterSet& parameters)
+{
+   // Example code here
+}
+```
+## Handling state response messages
+```
+void handleStateResponse(const QString& stateName,
+                         const QVariant& stateValue,
+                         bool available);
+```
+**Parameters:**  
+1. _stateName:_ Name of received state.  
+2. _stateValue:_ Value of received state.  
+3. _available:_ Information if state is available.
+
+**Example:**
+```
+void MyProtocolPlugin::handleStateResponse(const QString& stateName,
+                                           const QVariant& stateValue,
+                                           bool available)
+{
+   // Example code here
+}
+```
+## Handling signal messages from core
+```
+Utils::SignalAckMessage::Result handleSignal(const QString& name,  
+                                             const QStringList& parameters);
+```
+**Parameters:**  
+1. _name:_ Name of signal.  
+2. _parameters:_ List of parameter values.
+
+**Example:**  
+```
+Utils::SignalAckMessage::Result
+MyProtocolPlugin::handleSignal(const QString& name,
+                               const QStringList& parameters)
+{
+   // Example code here
+}
+```
+## Handling state change messages from core
+```
+void handleStateChange(const QString& label,
+                       const QVariant& value);
+```
+**Parameters:**  
+1. _label:_ Name of state changed (label name of state name for this device).  
+2. _value:_ New value of the state.
+
+**Example:**  
+```
+void MyProtocolPlugin::handleStateChange(const QString& label,
+                                         const QVariant& value);
+{
+   // Example code here
+}
+```
+## Handling signal-ack messages from core
+```
+void handleSignalAck(Utils::SignalAckMessage::Result result,
+                     quint32 ackId);
+```
+**Parameters:**  
