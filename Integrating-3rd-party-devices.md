@@ -11,5 +11,5 @@ There are two plugin interfaces (if1 and if2). Plugins are related to each other
 
 Auxilo core <--if1--> Protocol plugin <--if2--> Communication plugin <--ifc--> 3rd device
 
-1. Implementing protocol plugin
-2. Implementing Communication plugin
+1. Implementing a protocol plugin
+2. Implementing a communication plugin
