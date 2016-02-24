@@ -4,7 +4,15 @@ Protocol plugin has two interfaces. One is for communicating with Auxilo core an
 
 This chapter describes interface between protocol plugin and Auxilo core.
 
-**Core -> protocol**  
+**Core <- protocol:**  
+[Requesting device parameters](requesting-device-parameters)  
+[Request a state value](request-a-state-value)  
+[Set state value](set-state-value)  
+[Sending signal](sending-signal)  
+[Acknowledging state change message](acknowledging-state-change-message)  
+[Sending log message](sending-log-message)
+
+**Core -> protocol:**  
 [Handling parameter message](#handling-parameter-message)  
 [Handling state response messages](#handling-state-response-messages)  
 [Handling signal messages from core](#handling-signal-messages-from-core)  
@@ -12,8 +20,84 @@ This chapter describes interface between protocol plugin and Auxilo core.
 [Handling signal acknowledge messages from core](#handling-signal-acknowledge-messages-from-core)  
 [Handling set state acknowledge messages](#handling-set-state-acknowledge-messages)
 
-**Core <- protocol**  
+## Requesting device parameters
+```
+void requestDeviceParameters();
+```
+**Example:**
+```
+emit requestDeviceParameters();
+```
+## Request a state value
+```
+void requestStateValue(QString stateName);
+```
+**Parameters:**  
+1. _stateName:_ Name of state to request.
 
+**Example:**
+```
+emit requestStateValue("bedroom_light.status");
+```
+## Set state value
+```
+void setStateValue(QString stateName,
+                   QVariant value,
+                   bool ackRequired);
+```
+**Parameters:**  
+1. _stateName:_ Name of state to set.  
+2. _value:_ Value of state.  
+3. _ackRequired:_ Determines if acknowledge message is expected for this message.
+
+**Example:**
+```
+emit setStateValue("bedroom_light.status", "true", true);
+```
+## Sending signal
+```
+void sendSignal(QString name,
+                QStringList parameters,
+                bool ackRequired = false);
+```
+**Parameters:**  
+1. _name:_ Name of signal.  
+2. _parameters:_ List of parameter values.  
+3. _ackRequred:_ Determines if acknowledge message is expected for this message.
+
+**Example:**
+```
+QStringList parameters;
+parameters << "true";
+emit sendSignal("moving", parameters, false);
+```
+
+## Acknowledging state change message
+```
+void acknowledgeStateChange(Utils::StateChangedAckMessage::Result result,
+                            QVariant value);
+```
+**Parameters:**  
+1. _result:_ Result of handling state change ack message.  
+2. _value:_ Current state value on device.
+
+**Example:**
+```
+emit acknowledgeStateChange(Utils::StateChangedAckMessage::SUCCEEDED, true);
+```
+## Sending log message
+```
+void sendLog(QString message,
+             Utils::LogMessage::LogType type);
+```
+**Parameters:**  
+1. _message:_ Log message.  
+2. _type:_ Type of log message.
+
+**Example:**
+```
+emit sendLog("Moving detected", Utils::LogMessage::INFO);
+```
 ## Handling parameter message
 ```
 void handleParameters(const Utils::ParameterSet& parameters);
