@@ -1,7 +1,7 @@
 Protocol plugin has two interfaces. One is for communicating with Auxilo core and the other is for communicating with communication plugin.
 
-- [Interface to Auxilo core](interface-to-Auxilo-core)  
-- [Interface to communication plugin](interface-to-communication-plugin)
+- [Interface to Auxilo core](#interface-to-Auxilo-core)  
+- [Interface to communication plugin](#interface-to-communication-plugin)
 
 # Interface to Auxilo core
 
