@@ -221,7 +221,7 @@ void MyProtocolPlugin::handleSetStateAck(Utils::SetStateAckMessage::Result resul
 
 This chapter describes interface between protocol and communication plugin.
 
-**Note about connectionId:** Some communication plugins can handle multiple connections and this id is used to refer to specific connection. If communication plugin doesn't support multiple connections, -1 should be used (default value).
+**Note about connectionId:** Some communication plugins can handle multiple connections and this ID is used to refer to specific connection. If communication plugin doesn't support multiple connections, -1 should be used (default value).
 
 **Protocol -> communication**  
 - [Verifying connection](#verifying-connection)  
@@ -240,7 +240,7 @@ It is possible to manually ask from communication plugin if connection is establ
 bool isConnected(qint32 connectionId = -1) const;
 ```
 **Parameters:**  
-1. connectionId: Connection id.
+1. connectionId: Connection ID.
 
 **Example:**
 ```
@@ -257,7 +257,7 @@ bool sendData(const QByteArray& data,
 ```
 **Parameters:**  
 1. _data:_ Payload to send.  
-2. _connectionId:_ Connection id.
+2. _connectionId:_ Connection ID.
 
 **Example:**
 ```
@@ -266,12 +266,65 @@ sendData(payload);
 ```
 ***
 ## Reading data
+Some connections may require polling data. This method is for that purpose. Note that actual data is received through dataReceived(...) slot (see [Handling received data](#handling-received-data)).
+```
+void readData(qint32 connectionId = -1);
+```
+**Parameters:**  
+1. _connectionId:_ Connection ID.
 
+**Example:**
+```
+readData();
+```
 ***
 ## Handling received data
+Data received over communication plugin can be handled by overwriting following method (slot):
+```
+void dataReceived(QByteArray data,
+                  qint32 connectionId);
+```
+**Parameters:**  
+1. _data:_ Received data.  
+2. _connectionId:_ Connection ID.
 
+**Example:**
+```
+void MyProtocolPlugin::dataReceived(QByteArray data,
+                                    qint32 connectionId)
+{
+   // Example code here
+}
+```
 ***
 ## Handling connected-signal from communication
+Connected-signal can be handled by overloading following method (slot):
+```
+void connected(qint32 connectionId);
+```
+**Parameters:**  
+1. _connectionId:_ Connection ID.
 
+**Example:**  
+```
+void MyProtocolPlugin::connected(qint32 connectionId)
+{
+   // Connected
+}
+```
 ***
 ## Handling disconnected-signal from communication
+Disconnected-signal can be handled by overloading following method (slot):
+```
+void disconnected(qint32 connectionId);
+```
+**Parameters:**  
+1. _connectionId:_ Connection ID.
+
+**Example:**  
+```
+void MyProtocolPlugin::disconnected(qint32 connectionId)
+{
+   // Disconnected
+}
+```
