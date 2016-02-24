@@ -221,7 +221,7 @@ void MyProtocolPlugin::handleSetStateAck(Utils::SetStateAckMessage::Result resul
 
 This chapter describes interface between protocol and communication plugin.
 
-**Note about connectionId:** Some communication plugins can handle multiple connections and this id is used to refer to specific connection. If there is only one connection, -1 should be used (default value).
+**Note about connectionId:** Some communication plugins can handle multiple connections and this id is used to refer to specific connection. If communication plugin doesn't support multiple connections, -1 should be used (default value).
 
 **Protocol -> communication**  
 - [Verifying connection](#verifying-connection)  
