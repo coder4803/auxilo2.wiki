@@ -12,7 +12,7 @@ This chapter describes interface between protocol plugin and Auxilo core.
 [Acknowledging state change message](acknowledging-state-change-message)  
 [Sending log message](sending-log-message)
 
-**Handling messages sent by Auxilo core is done by overloading few methods: **  
+**Handling messages sent by Auxilo core is done by overloading few methods:**  
 [Handling parameter message](#handling-parameter-message)  
 [Handling state response messages](#handling-state-response-messages)  
 [Handling signal messages from core](#handling-signal-messages-from-core)  
