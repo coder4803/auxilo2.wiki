@@ -1,25 +1,29 @@
 Protocol plugin has two interfaces. One is for communicating with Auxilo core and the other is for communicating with communication plugin.
 
+- [Interface to Auxilo core](interface-to-Auxilo-core)  
+- [Interface to communication plugin](interface-to-communication-plugin)
+
 # Interface to Auxilo core
 
 This chapter describes interface between protocol plugin and Auxilo core.
 
 **Communication from protocol to core is done by emitting signals:**  
-[Requesting device parameters](requesting-device-parameters)  
-[Request a state value](request-a-state-value)  
-[Set state value](set-state-value)  
-[Sending signal](sending-signal)  
-[Acknowledging state change message](acknowledging-state-change-message)  
-[Sending log message](sending-log-message)
+- [Requesting device parameters](requesting-device-parameters)  
+- [Request a state value](request-a-state-value)  
+- [Set state value](set-state-value)  
+- [Sending signal](sending-signal)  
+- [Acknowledging state change message](acknowledging-state-change-message)  
+- [Sending log message](sending-log-message)
 
 **Handling messages sent by Auxilo core is done by overloading few methods:**  
-[Handling parameter message](#handling-parameter-message)  
-[Handling state response messages](#handling-state-response-messages)  
-[Handling signal messages from core](#handling-signal-messages-from-core)  
-[Handling state change messages from core](#handling-state-change-messages-from-core)  
-[Handling signal acknowledge messages from core](#handling-signal-acknowledge-messages-from-core)  
-[Handling set state acknowledge messages](#handling-set-state-acknowledge-messages)
+- [Handling parameter message](#handling-parameter-message)  
+- [Handling state response messages](#handling-state-response-messages)  
+- [Handling signal messages from core](#handling-signal-messages-from-core)  
+- [Handling state change messages from core](#handling-state-change-messages-from-core)  
+- [Handling signal acknowledge messages from core](#handling-signal-acknowledge-messages-from-core)  
+- [Handling set state acknowledge messages](#handling-set-state-acknowledge-messages)
 
+***
 ## Requesting device parameters
 ```
 void requestDeviceParameters();
@@ -28,6 +32,7 @@ void requestDeviceParameters();
 ```
 emit requestDeviceParameters();
 ```
+***
 ## Request a state value
 ```
 void requestStateValue(QString stateName);
@@ -39,6 +44,7 @@ void requestStateValue(QString stateName);
 ```
 emit requestStateValue("bedroom_light.status");
 ```
+***
 ## Set state value
 ```
 void setStateValue(QString stateName,
@@ -54,6 +60,7 @@ void setStateValue(QString stateName,
 ```
 emit setStateValue("bedroom_light.status", "true", true);
 ```
+***
 ## Sending signal
 ```
 void sendSignal(QString name,
@@ -71,7 +78,7 @@ QStringList parameters;
 parameters << "true";
 emit sendSignal("moving", parameters, false);
 ```
-
+***
 ## Acknowledging state change message
 ```
 void acknowledgeStateChange(Utils::StateChangedAckMessage::Result result,
@@ -85,6 +92,7 @@ void acknowledgeStateChange(Utils::StateChangedAckMessage::Result result,
 ```
 emit acknowledgeStateChange(Utils::StateChangedAckMessage::SUCCEEDED, true);
 ```
+***
 ## Sending log message
 ```
 void sendLog(QString message,
@@ -98,6 +106,7 @@ void sendLog(QString message,
 ```
 emit sendLog("Moving detected", Utils::LogMessage::INFO);
 ```
+***
 ## Handling parameter message
 ```
 void handleParameters(const Utils::ParameterSet& parameters);
@@ -112,6 +121,7 @@ void MyProtocolPlugin::handleParameters(const Utils::ParameterSet& parameters)
    // Example code here
 }
 ```
+***
 ## Handling state response messages
 ```
 void handleStateResponse(const QString& stateName,
@@ -132,6 +142,7 @@ void MyProtocolPlugin::handleStateResponse(const QString& stateName,
    // Example code here
 }
 ```
+***
 ## Handling signal messages from core
 ```
 Utils::SignalAckMessage::Result handleSignal(const QString& name,  
@@ -150,6 +161,7 @@ MyProtocolPlugin::handleSignal(const QString& name,
    // Example code here
 }
 ```
+***
 ## Handling state change messages from core
 ```
 void handleStateChange(const QString& label,
@@ -167,6 +179,7 @@ void MyProtocolPlugin::handleStateChange(const QString& label,
    // Example code here
 }
 ```
+***
 ## Handling signal acknowledge messages from core
 ```
 void handleSignalAck(Utils::SignalAckMessage::Result result,
@@ -184,6 +197,7 @@ void MyProtocolPlugin::handleSignalAck(Utils::SignalAckMessage::Result result,
    // Example code here
 }
 ```
+***
 ## Handling set state acknowledge messages
 ```
 void handleSetStateAck(Utils::SetStateAckMessage::Result result,
@@ -201,11 +215,63 @@ void MyProtocolPlugin::handleSetStateAck(Utils::SetStateAckMessage::Result resul
    // Example code here
 }
 ```
-
-# Interface to communication protocol
+***
+***
+# Interface to communication plugin
 
 This chapter describes interface between protocol and communication plugin.
 
+**Note about connectionId:** Some communication plugins can handle multiple connections and this id is used to refer to specific connection. If there is only one connection, -1 should be used (default value).
+
 **Protocol -> communication**  
+- [Verifying connection](#verifying-connection)  
+- [Sending data](#sending-data)  
+- [Reading data](#reading-data)
 
 **Protocol <- communication**  
+- [Handling received data](#handling-received-data)  
+- [Handling connected-signal from communication](#handling-connected-signal-from-communication)  
+- [Handling disconnected-signal from communication](#handling-disconnected-signal-from-communication)
+
+***
+## Verifying connection
+It is possible to manually ask from communication plugin if connection is established with following method:
+```
+bool isConnected(qint32 connectionId = -1) const;
+```
+**Parameters:**  
+1. connectionId: Connection id.
+
+**Example:**
+```
+if (isConnected()) {
+   // Connection is established.
+}
+```
+***
+## Sending data
+Data can be sent with single method:
+```
+bool sendData(const QByteArray& data,
+                 qint32 connectionId = -1);
+```
+**Parameters:**  
+1. _data:_ Payload to send.  
+2. _connectionId:_ Connection id.
+
+**Example:**
+```
+QByteArray payload("turnon");
+sendData(payload);
+```
+***
+## Reading data
+
+***
+## Handling received data
+
+***
+## Handling connected-signal from communication
+
+***
+## Handling disconnected-signal from communication
