@@ -4,8 +4,7 @@ Protocol plugin has two interfaces. One is for communicating with Auxilo core an
 
 This chapter describes interface between protocol plugin and Auxilo core.
 
-**Core <- protocol:**  
-Communication from protocol to core is done by emitting signals:  
+**Communication from protocol to core is done by emitting signals:**  
 [Requesting device parameters](requesting-device-parameters)  
 [Request a state value](request-a-state-value)  
 [Set state value](set-state-value)  
@@ -13,8 +12,7 @@ Communication from protocol to core is done by emitting signals:
 [Acknowledging state change message](acknowledging-state-change-message)  
 [Sending log message](sending-log-message)
 
-**Core -> protocol:**  
-Handling messages sent by Auxilo core is done by overloading few methods:  
+**Handling messages sent by Auxilo core is done by overloading few methods: **  
 [Handling parameter message](#handling-parameter-message)  
 [Handling state response messages](#handling-state-response-messages)  
 [Handling signal messages from core](#handling-signal-messages-from-core)  
