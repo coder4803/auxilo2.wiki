@@ -253,7 +253,7 @@ if (isConnected()) {
 Data can be sent with single method:
 ```
 bool sendData(const QByteArray& data,
-                 qint32 connectionId = -1);
+              qint32 connectionId = -1);
 ```
 **Parameters:**  
 1. _data:_ Payload to send.  
