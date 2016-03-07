@@ -89,18 +89,18 @@ Behaviour connected to each signal is defined with scripts. Scripts are run by e
 
 ### Implementing interpreters.
 
-All script plugins, independent from language, are provided with one C++ interface (ScriptAPI) which they can use to interact with the host application (Signal handler). The plugin's objective is to run scripts and provide them with language compatiple adapter for using ScriptAPI (C++ to target language).
+All script plugins, independent from language, are provided with one C++ interface (ScriptAPI, found in [[core/SignalHandler/ScriptInterpreter/scriptapi.hh|https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/ScriptInterpreter/scriptapi.hh]]) which they can use to interact with the host application (Signal handler). The plugin's objective is to run scripts and provide them with language compatiple adapter for using ScriptAPI (C++ to target language).
 
-How these objectives are gained, is up to the person implementing the plugin. Only requirement is, that script interpreters must implement two interfaces: ScriptInterpreterPlugin and ScriptInterpreter. The host application uses ScriptInterpreterPlugin interface to load the plugin and instantiate the SctiptInterpreter. The ScriptInterpreter interface allows the host application to feed interpreter scripts to be executed. Below is an example of one possible structure of script interpreter.
+How these objectives are gained, is up to the person implementing the plugin. Only requirement is, that script interpreters must implement two interfaces: [[InterpreterPlugin|https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/ScriptInterpreter/interpreterplugin.hh]] and [[ScriptInterpreter|https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/ScriptInterpreter/scriptinterpreter.hh]] (both found in core/SignalHandler/ScriptInterpreter/). The host application uses the InterpreterPlugin interface to load the plugin and instantiate the SctiptInterpreter object. The ScriptInterpreter interface allows the host application to feed interpreter scripts to be executed. Below is an example of one possible structure of script interpreter.
 
 <Class diagram of QtScriptInterpreter>
 
-Plugins are loaded using Qt's QPluginLoader. ScriptInterpreterPlugin implementation must follow general principles of implementig Qt-compatible plugins.
+Plugins are loaded using Qt's QPluginLoader. The InterpreterPlugin implementation must follow [[general principles of implementig Qt-compatible plugins|http://doc.qt.io/qt-5/plugins-howto.html]].
 
 ### Deploying interpreters
 
 Signal handler loads a interpreter plugin when it needs it for the first time. Signal handler can only find interpreters plugins in a specific location in auxilo's build directory. This location is build/plugins/scriptinterpreters.  Plugins must be compiled as dynamic libraries in this location. In addition, binary name must follow following pattern: 
 
-<script language name>interpreter + environment specific dynamic library specifiers. All letters are lowercase.
+"'script language name'interpreter" + environment specific dynamic library specifiers. All letters are lowercase.
 
 For example, binary file name of QtScript interpreter in Linux environment would be "libqtscriptinterpreter.lib".
