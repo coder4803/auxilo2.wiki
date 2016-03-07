@@ -82,3 +82,25 @@ Signal handler expects the UI-plugin's binary file to follow the pattern:
 If you are using QMake to compile your plugin-project, these requirements can be met most easily by setting the DESTDIR and TARGET parameters in the qt-project file. Since the compilation result is a plugin, you also need to add 'plugin' to the CONFIG parameters and set TEMPLATE as 'lib'. You also need to make your compiler support c++11 adding 'c++11' to the CONFIG parameters. See [GraphicalUI.pro](https://github.com/coder4803/auxilo2/blob/master/source/core/SignalHandler/plugins/GraphicUI/GraphicUI.pro) for an example.
 
 Once you have implemented your UI-plugin and compiled it into the correct directory with an appropriate name, you can deploy the custom UI giving its name as a commandline parameter --ui (See chapter Commandline arguments).
+
+##Script interpreter plugins
+
+Behaviour connected to each signal is defined with scripts. Scripts are run by embedded script interpreters. To define actions connected to each signal, you do not have to use any specific script programming language. Signal handler has a plugin interface for script interpreters, which allows implementing support for any programming language. Signal handler supports running arbitrary number of script interpreters simultaniously, which means that when implementing and deploying new script interpreter plugin, you don't have to stop using other interpreters.
+
+### Implementing interpreters.
+
+All script plugins, independent from language, are provided with one C++ interface (ScriptAPI) which they can use to interact with the host application (Signal handler). The plugin's objective is to run scripts and provide them with language compatiple adapter for using ScriptAPI (C++ to target language).
+
+How these objectives are gained, is up to the person implementing the plugin. Only requirement is, that script interpreters must implement two interfaces: ScriptInterpreterPlugin and ScriptInterpreter. The host application uses ScriptInterpreterPlugin interface to load the plugin and instantiate the SctiptInterpreter. The ScriptInterpreter interface allows the host application to feed interpreter scripts to be executed. Below is an example of one possible structure of script interpreter.
+
+<Class diagram of QtScriptInterpreter>
+
+Plugins are loaded using Qt's QPluginLoader. ScriptInterpreterPlugin implementation must follow general principles of implementig Qt-compatible plugins.
+
+### Deploying interpreters
+
+Signal handler loads a interpreter plugin when it needs it for the first time. Signal handler can only find interpreters plugins in a specific location in auxilo's build directory. This location is build/plugins/scriptinterpreters.  Plugins must be compiled as dynamic libraries in this location. In addition, binary name must follow following pattern: 
+
+<script language name>interpreter + environment specific dynamic library specifiers. All letters are lowercase.
+
+For example, binary file name of QtScript interpreter in Linux environment would be "libqtscriptinterpreter.lib".
