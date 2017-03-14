@@ -124,7 +124,7 @@ Example:
 ```
 
 # String
-String state can contain any string. Default value can be set with default-elemen inside state element.
+String state can contain any string. Default value can be set with default-element inside state element.
 Example:
 ```
 <state name="livingroom.goodMorningGreeting" type="double">
@@ -132,7 +132,7 @@ Example:
 </state>
 ```
 
-#Command line parameters
+# Command line parameters
 Possible command line parameters are defined in table below.
 
 Name | Description | Example
