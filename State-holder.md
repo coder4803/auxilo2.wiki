@@ -4,6 +4,8 @@ State holder takes care of storing all states of the whole system. These states 
 * Temperature of living room
 * Number of residents in a room
 
+Requirement for storing states into a centralized place derives from the fact that some devices may not always be online. States can not be updated to the device while it is offline. Therefore all states are first updated and stored to the state holder which takes care of sending them to actual device(s) once they appear online.
+
 # Architecture
 ...Architecture diagram goes here...
 
