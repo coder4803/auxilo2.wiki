@@ -16,12 +16,12 @@ Interface application listens for one group. Name of group name constant is in b
 * [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) ([INTERFACE_CONF_RESPONSE_GROUP](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L67))
 
 Each device listens for following groups. Group names have device name as a prefix. Name of group name constant is in brackets.
-* [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) (CONF_RESPONSE_POST_FIX)
-* [StateResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/stateresponsemessage.h) (STATE_RESPONSE_POST_FIX)
-* [SignalMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalmessage.h) ([SIGNAL_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L52))
-* [StateChangedMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/statechangedmessage.h) ([STATE_CHANGED_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h#L59))
-* [SignalAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalackmessage.h) (SIGNAL_ACK_POST_FIX)
-* [SetStateAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstateackmessage.h) (SET_STATE_ACK_POST_FIX)
+* [ConfResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/confresponsemessage.h) ([CONF_RESPONSE_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h))
+* [StateResponseMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/stateresponsemessage.h) ([STATE_RESPONSE_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h))
+* [SignalMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalmessage.h) ([SIGNAL_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h))
+* [StateChangedMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/statechangedmessage.h) ([STATE_CHANGED_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h))
+* [SignalAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/signalackmessage.h) ([SIGNAL_ACK_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h))
+* [SetStateAckMessage](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/setstateackmessage.h) ([SET_STATE_ACK_POST_FIX](https://github.com/coder4803/auxilo2/blob/master/source/utils/messages/message.h))
 
 ## Output
 Interface application sends following messages.
@@ -75,7 +75,7 @@ In the example _webui_ uses tcpserver connection type and listens for port 5000.
 
 Socket1 uses UDP communication and listens packets sent to port 10000. It also defines that packets are sent to 10000@192.168.0.101. Socket1 is defined to use _protocol_ named _orvibosockets20_. Device's MAC address and two optional parameters are also defined.
 
-#Command line parameters
+# Command line parameters
 In order to run interface application, name of the interface must be given with --feature flag. Name is used to request parameters from configuration manager so feature with that name must exist in coreconfig.xml. In example below name is set as _station1_.
 ```
 ./interface --feature station1
