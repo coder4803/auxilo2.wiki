@@ -6,6 +6,8 @@ State holder takes care of storing all states of the whole system. These states 
 
 Requirement for storing states into a centralized place derives from the fact that some devices may not always be online. States can not be updated to the device while it is offline. Therefore all states are first updated and stored to the state holder which takes care of sending them to actual device(s) once they appear online.
 
+State holder supports persisting states to database. This way values are stored if system is restarted (or if it crashes for some reason). Note that not all states are worth of persisting.
+
 # Architecture
 ...Architecture diagram goes here...
 
