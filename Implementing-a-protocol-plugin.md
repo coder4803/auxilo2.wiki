@@ -28,6 +28,10 @@ This chapter describes interface between protocol plugin and Auxilo core.
 ```
 void requestDeviceParameters();
 ```
+**Description:**
+
+This signal is used to request parameters that are defined (in deviceconfig.xml) for this device instance. Reply is received by overloading [handleParameters()](#handling-parameter-message) slot.
+
 **Example:**
 ```
 emit requestDeviceParameters();
@@ -37,6 +41,10 @@ emit requestDeviceParameters();
 ```
 void requestStateValue(QString stateName);
 ```
+**Description:**
+
+This signal is used to request single state value from Auxilo core. Response message is handled by overloading [handleStateResponse()](#handling-state-response-messages) slot.
+
 **Parameters:**  
 1. _stateName:_ Name of state to request.
 
@@ -51,6 +59,10 @@ void setStateValue(QString stateName,
                    QVariant value,
                    bool ackRequired);
 ```
+**Description:**
+
+This signal is used to set single state value in Auxilo core. If ackRequired flag is set, ack message can be handled with [handleSetStateAck()](#handling-set-state-acknowledge-messages) slot. Acknowledge id is used to separate different set state acknowledge messages. User has to call getLastAckId() method immediately after emitting setStateValue signal to get the acknowledge id (which is eventually compared with handleSetStateAck() slot's parameter).
+
 **Parameters:**  
 1. _stateName:_ Name of state to set.  
 2. _value:_ Value of state.  
@@ -59,6 +71,7 @@ void setStateValue(QString stateName,
 **Example:**
 ```
 emit setStateValue("bedroom_light.status", "true", true);
+quint32 ackId = getLastAckId(); // Call to get the acknowledge id!
 ```
 ***
 ## Sending signal
