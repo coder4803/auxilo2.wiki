@@ -112,6 +112,24 @@ Example:
 </state>
 ```
 
+### Double
+Double state can contain any decimal value between 2.2E-308 and 1.8E+308. Default value can be set with default-element inside state element.
+Example:
+```
+<state name="livingroom.targetTemperature" type="double">
+  <default>22.5</default>
+</state>
+```
+
+# String
+String state can contain any string. Default value can be set with default-elemen inside state element.
+Example:
+```
+<state name="livingroom.goodMorningGreeting" type="double">
+  <default>It's time to wake up!</default>
+</state>
+```
+
 #Command line parameters
 Possible command line parameters are defined in table below.
 
