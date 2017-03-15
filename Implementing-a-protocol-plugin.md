@@ -115,7 +115,7 @@ void sendLog(QString message,
              Utils::LogMessage::LogType type);
 ```
 **Description:**  
-This signal is used to send log messages. Log messages are stored into Auxilo core log files. This is preferred way of reporting errors, warnings and debug info.
+This signal is used to send log messages. Log messages are stored into Auxilo core log files. This is preferred way of reporting errors, warnings and store debug info.
 
 **Parameters:**  
 1. _message:_ Log message.  
@@ -130,6 +130,9 @@ emit sendLog("Moving detected", Utils::LogMessage::INFO);
 ```
 void handleParameters(const Utils::ParameterSet& parameters);
 ```
+**Description:**  
+This method can be overloaded to handle response to [device parameter request](#requesting-device-parameters).
+
 **Parameters:**  
 1. _parameters:_ Set of received parameters.
 
@@ -147,6 +150,9 @@ void handleStateResponse(const QString& stateName,
                          const QVariant& stateValue,
                          bool available);
 ```
+**Description:**  
+This method can be overloaded to handle response to [state value request](#request-a-state-value).
+
 **Parameters:**  
 1. _stateName:_ Name of received state.  
 2. _stateValue:_ Value of received state.  
@@ -158,7 +164,11 @@ void MyProtocolPlugin::handleStateResponse(const QString& stateName,
                                            const QVariant& stateValue,
                                            bool available)
 {
-   // Example code here
+   if (available) {
+      qDebug() << "Received value for" << stateName << "Value:" << stateValue;
+   } else {
+      qDebug() << stateName << "is not available!";
+   }
 }
 ```
 ***
@@ -167,6 +177,9 @@ void MyProtocolPlugin::handleStateResponse(const QString& stateName,
 Utils::SignalAckMessage::Result handleSignal(const QString& name,  
                                              const QStringList& parameters);
 ```
+**Description:**  
+This method can be overloaded to handle signals from Auxilo core.
+
 **Parameters:**  
 1. _name:_ Name of signal.  
 2. _parameters:_ List of parameter values.
@@ -177,7 +190,7 @@ Utils::SignalAckMessage::Result
 MyProtocolPlugin::handleSignal(const QString& name,
                                const QStringList& parameters)
 {
-   // Example code here
+   qDebug() << "Received signal" << name << "with parameters" << parameters;
 }
 ```
 ***
@@ -186,6 +199,9 @@ MyProtocolPlugin::handleSignal(const QString& name,
 void handleStateChange(const QString& label,
                        const QVariant& value);
 ```
+**Description:**  
+This method can be overloaded to handle state change messages from Auxilo core.
+
 **Parameters:**  
 1. _label:_ Name of state changed (label name of state name for this device).  
 2. _value:_ New value of the state.
@@ -195,7 +211,7 @@ void handleStateChange(const QString& label,
 void MyProtocolPlugin::handleStateChange(const QString& label,
                                          const QVariant& value);
 {
-   // Example code here
+   qDebug() << "State" << label << "has changed! New value is" << value;
 }
 ```
 ***
@@ -204,6 +220,9 @@ void MyProtocolPlugin::handleStateChange(const QString& label,
 void handleSignalAck(Utils::SignalAckMessage::Result result,
                      quint32 ackId);
 ```
+**Description:**  
+This method can be overloaded to handle acknowledge for signal sent with [sendSignal()](#sending-signal).
+
 **Parameters:**  
 1. _result:_ Result of handling signal.  
 2. _ackId:_ Acknowledge id of handled signal.
@@ -213,7 +232,11 @@ void handleSignalAck(Utils::SignalAckMessage::Result result,
 void MyProtocolPlugin::handleSignalAck(Utils::SignalAckMessage::Result result,
                                        quint32 ackId)
 {
-   // Example code here
+   if (result == Utils::SignalAckMessage::SUCCEEDED) {
+      qDebug() << "Signal was delivered succesfully ( ackId:" << ackId << ")";
+   } else {
+      qDebug() << "Signal was not delivered ( ackId:" << ackId << "result:" << result << ")";
+   }
 }
 ```
 ***
@@ -222,6 +245,9 @@ void MyProtocolPlugin::handleSignalAck(Utils::SignalAckMessage::Result result,
 void handleSetStateAck(Utils::SetStateAckMessage::Result result,
                        quint32 ackId);
 ```
+**Description:**  
+This method can be overloaded to handle acknowledge for state value set sent with [setStateValue()](#set-state-value).
+
 **Parameters:**  
 1. _result:_ Result of set state message handling.  
 2. _ackId:_ Acknowledge id of set state message.
@@ -231,7 +257,11 @@ void handleSetStateAck(Utils::SetStateAckMessage::Result result,
 void MyProtocolPlugin::handleSetStateAck(Utils::SetStateAckMessage::Result result,
                                          quint32 ackId)
 {
-   // Example code here
+   if (result == Utils::SignalAckMessage::SUCCEEDED) {
+      qDebug() << "State was changed succesfully ( ackId:" << ackId << ")";
+   } else {
+      qDebug() << "Failed to change state value ( ackId:" << ackId << "result:" << result << ")";
+   }
 }
 ```
 ***
