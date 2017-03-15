@@ -28,9 +28,8 @@ This chapter describes interface between protocol plugin and Auxilo core.
 ```
 void requestDeviceParameters();
 ```
-**Description:**
-
-This signal is used to request parameters that are defined (in deviceconfig.xml) for this device instance. Reply is received by overloading [handleParameters()](#handling-parameter-message) slot.
+**Description:**  
+This signal is used to request parameters that are defined (in deviceconfig.xml) for this device instance. Reply is received by overloading [handleParameters()](#handling-parameter-message) method.
 
 **Example:**
 ```
@@ -41,9 +40,8 @@ emit requestDeviceParameters();
 ```
 void requestStateValue(QString stateName);
 ```
-**Description:**
-
-This signal is used to request single state value from Auxilo core. Response message is handled by overloading [handleStateResponse()](#handling-state-response-messages) slot.
+**Description:**  
+This signal is used to request single state value from Auxilo core. Response message is handled by overloading [handleStateResponse()](#handling-state-response-messages) method.
 
 **Parameters:**  
 1. _stateName:_ Name of state to request.
@@ -59,9 +57,8 @@ void setStateValue(QString stateName,
                    QVariant value,
                    bool ackRequired);
 ```
-**Description:**
-
-This signal is used to set single state value in Auxilo core. If ackRequired flag is set, ack message can be handled with [handleSetStateAck()](#handling-set-state-acknowledge-messages) slot. Acknowledge id is used to separate different set state acknowledge messages. User has to call getLastAckId() method immediately after emitting setStateValue signal to get the acknowledge id (which is eventually compared with handleSetStateAck() slot's parameter).
+**Description:**  
+This signal is used to set single state value in Auxilo core. If _ackRequired_ flag is set, ack message can be handled by overloading [handleSetStateAck()](#handling-set-state-acknowledge-messages) method. Acknowledge id is used to separate different set state acknowledge messages. User has to call _getLastAckId()_ method immediately after emitting _setStateValue_ signal to get the id (which is eventually compared with _handleSetStateAck()_ method's _ackId_ parameter).
 
 **Parameters:**  
 1. _stateName:_ Name of state to set.  
@@ -80,6 +77,9 @@ void sendSignal(QString name,
                 QStringList parameters,
                 bool ackRequired = false);
 ```
+**Description:**  
+This signal is used to send a signal to Auxilo core. If _ackRequired_ flag is set, ack message can be handled by overloading [handleSignalAck()](#handling-signal-acknowledge-messages-from-core) method. Acknowledge id is used to separate different signal acknowledge messages. User has to call _getLastAckId()_ method immediately after emitting sendSignal signal to get the id (which is eventually compared with _handleSignalAck()_ method's _ackId_ parameter).
+
 **Parameters:**  
 1. _name:_ Name of signal.  
 2. _parameters:_ List of parameter values.  
@@ -97,6 +97,9 @@ emit sendSignal("moving", parameters, false);
 void acknowledgeStateChange(Utils::StateChangedAckMessage::Result result,
                             QVariant value);
 ```
+**Description:**  
+This signal is used to acknowledge state change messages from Auxilo core. Acknowledging is done by emitting a signal instead of just returning a value. This way user doesn't have to send acknowledge in the [handleStateChange()](#handling-state-change-messages-from-core) method because it can be done later.
+
 **Parameters:**  
 1. _result:_ Result of handling state change ack message.  
 2. _value:_ Current state value on device.
@@ -111,9 +114,12 @@ emit acknowledgeStateChange(Utils::StateChangedAckMessage::SUCCEEDED, true);
 void sendLog(QString message,
              Utils::LogMessage::LogType type);
 ```
+**Description:**  
+This signal is used to send log messages. Log messages are stored into Auxilo core log files. This is preferred way of reporting errors, warnings and debug info.
+
 **Parameters:**  
 1. _message:_ Log message.  
-2. _type:_ Type of log message.
+2. _type:_ Type of log message (INFO, WARNING, ERROR, FATAL).
 
 **Example:**
 ```
@@ -279,7 +285,7 @@ sendData(payload);
 ```
 ***
 ## Reading data
-Some connections may require polling data. This method is for that purpose. Note that actual data is received through dataReceived(...) slot (see [Handling received data](#handling-received-data)).
+Some connections may require polling data. This method is for that purpose. Note that actual data is received asynchronously through dataReceived() slot (see [Handling received data](#handling-received-data)). This method only triggers reading.
 ```
 void readData(qint32 connectionId = -1);
 ```
