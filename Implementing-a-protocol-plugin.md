@@ -29,6 +29,7 @@ This chapter describes interface between protocol plugin and Auxilo core.
 void requestDeviceParameters();
 ```
 **Description:**  
+
 This signal is used to request parameters that are defined (in deviceconfig.xml) for this device instance. Reply is received by overloading [handleParameters()](#handling-parameter-message) method.
 
 **Example:**
@@ -41,6 +42,7 @@ emit requestDeviceParameters();
 void requestStateValue(QString stateName);
 ```
 **Description:**  
+
 This signal is used to request single state value from Auxilo core. Response message is handled by overloading [handleStateResponse()](#handling-state-response-messages) method.
 
 **Parameters:**  
@@ -58,6 +60,7 @@ void setStateValue(QString stateName,
                    bool ackRequired);
 ```
 **Description:**  
+
 This signal is used to set single state value in Auxilo core. If _ackRequired_ flag is set, ack message can be handled by overloading [handleSetStateAck()](#handling-set-state-acknowledge-messages) method. Acknowledge id is used to separate different set state acknowledge messages. User has to call _getLastAckId()_ method immediately after emitting _setStateValue_ signal to get the id (which is eventually compared with _handleSetStateAck()_ method's _ackId_ parameter).
 
 **Parameters:**  
@@ -78,6 +81,7 @@ void sendSignal(QString name,
                 bool ackRequired = false);
 ```
 **Description:**  
+
 This signal is used to send a signal to Auxilo core. If _ackRequired_ flag is set, ack message can be handled by overloading [handleSignalAck()](#handling-signal-acknowledge-messages-from-core) method. Acknowledge id is used to separate different signal acknowledge messages. User has to call _getLastAckId()_ method immediately after emitting sendSignal signal to get the id (which is eventually compared with _handleSignalAck()_ method's _ackId_ parameter).
 
 **Parameters:**  
@@ -98,6 +102,7 @@ void acknowledgeStateChange(Utils::StateChangedAckMessage::Result result,
                             QVariant value);
 ```
 **Description:**  
+
 This signal is used to acknowledge state change messages from Auxilo core. Acknowledging is done by emitting a signal instead of just returning a value. This way user doesn't have to send acknowledge in the [handleStateChange()](#handling-state-change-messages-from-core) method because it can be done later.
 
 **Parameters:**  
@@ -115,6 +120,7 @@ void sendLog(QString message,
              Utils::LogMessage::LogType type);
 ```
 **Description:**  
+
 This signal is used to send log messages. Log messages are stored into Auxilo core log files. This is preferred way of reporting errors, warnings and store debug info.
 
 **Parameters:**  
@@ -131,6 +137,7 @@ emit sendLog("Moving detected", Utils::LogMessage::INFO);
 void handleParameters(const Utils::ParameterSet& parameters);
 ```
 **Description:**  
+
 This method can be overloaded to handle response to [device parameter request](#requesting-device-parameters).
 
 **Parameters:**  
@@ -151,6 +158,7 @@ void handleStateResponse(const QString& stateName,
                          bool available);
 ```
 **Description:**  
+
 This method can be overloaded to handle response to [state value request](#request-a-state-value).
 
 **Parameters:**  
@@ -178,6 +186,7 @@ Utils::SignalAckMessage::Result handleSignal(const QString& name,
                                              const QStringList& parameters);
 ```
 **Description:**  
+
 This method can be overloaded to handle signals from Auxilo core.
 
 **Parameters:**  
@@ -200,6 +209,7 @@ void handleStateChange(const QString& label,
                        const QVariant& value);
 ```
 **Description:**  
+
 This method can be overloaded to handle state change messages from Auxilo core.
 
 **Parameters:**  
@@ -221,6 +231,7 @@ void handleSignalAck(Utils::SignalAckMessage::Result result,
                      quint32 ackId);
 ```
 **Description:**  
+
 This method can be overloaded to handle acknowledge for signal sent with [sendSignal()](#sending-signal).
 
 **Parameters:**  
@@ -246,6 +257,7 @@ void handleSetStateAck(Utils::SetStateAckMessage::Result result,
                        quint32 ackId);
 ```
 **Description:**  
+
 This method can be overloaded to handle acknowledge for state value set sent with [setStateValue()](#set-state-value).
 
 **Parameters:**  
@@ -284,12 +296,19 @@ This chapter describes interface between protocol and communication plugin.
 
 ***
 ## Verifying connection
-It is possible to manually ask from communication plugin if connection is established with following method:
 ```
 bool isConnected(qint32 connectionId = -1) const;
 ```
+**Description:**
+
+It is possible to manually ask from communication plugin if connection is established with this method.
+
 **Parameters:**  
 1. connectionId: Connection ID.
+
+**Return value:**  
+
+True if connection id is valid and connection is established. Otherwise method returns false.
 
 **Example:**
 ```
@@ -299,14 +318,21 @@ if (isConnected()) {
 ```
 ***
 ## Sending data
-Data can be sent with single method:
 ```
 bool sendData(const QByteArray& data,
               qint32 connectionId = -1);
 ```
+**Description:**  
+
+Sends data through connection.
+
 **Parameters:**  
 1. _data:_ Payload to send.  
 2. _connectionId:_ Connection ID.
+
+**Return value:**
+
+True if all data was sent successfully, otherwise false. Successful sending means that sender was able to send the data. It doesn't mean that data was delivered to receiver.
 
 **Example:**
 ```
@@ -315,12 +341,15 @@ sendData(payload);
 ```
 ***
 ## Reading data
-Some connections may require polling data. This method is for that purpose. Note that actual data is received asynchronously through dataReceived() slot (see [Handling received data](#handling-received-data)). This method only triggers reading.
 ```
 void readData(qint32 connectionId = -1);
 ```
 **Parameters:**  
 1. _connectionId:_ Connection ID.
+
+**Description:**  
+
+Some connections may require polling data. This method is for that purpose. Note that actual data is received asynchronously through dataReceived() slot (see [Handling received data](#handling-received-data)). This method only triggers reading.
 
 **Example:**
 ```
@@ -328,11 +357,14 @@ readData();
 ```
 ***
 ## Handling received data
-Data received over communication plugin can be handled by overwriting following method (slot):
 ```
 void dataReceived(QByteArray data,
                   qint32 connectionId);
 ```
+**Description:**
+
+Received data can be handled by overloading this slot.
+
 **Parameters:**  
 1. _data:_ Received data.  
 2. _connectionId:_ Connection ID.
@@ -342,15 +374,18 @@ void dataReceived(QByteArray data,
 void MyProtocolPlugin::dataReceived(QByteArray data,
                                     qint32 connectionId)
 {
-   // Example code here
+   qDebug() << "Received data:" << data << "from connection" << connectionId;
 }
 ```
 ***
 ## Handling connected-signal from communication
-Connected-signal can be handled by overloading following method (slot):
 ```
 void connected(qint32 connectionId);
 ```
+**Description:**
+
+Communication plugins emit connected-signal when connection establishes. This signal can be handled by overloading following this slot.
+
 **Parameters:**  
 1. _connectionId:_ Connection ID.
 
@@ -358,15 +393,18 @@ void connected(qint32 connectionId);
 ```
 void MyProtocolPlugin::connected(qint32 connectionId)
 {
-   // Connected
+   qDebug() << "Connection" << connectionId << "established";
 }
 ```
 ***
 ## Handling disconnected-signal from communication
-Disconnected-signal can be handled by overloading following method (slot):
 ```
 void disconnected(qint32 connectionId);
 ```
+**Description:**
+
+Communication plugins emit disconnected-signal when connection breaks. This signal can be handled by overloading following this slot.
+
 **Parameters:**  
 1. _connectionId:_ Connection ID.
 
@@ -374,6 +412,6 @@ void disconnected(qint32 connectionId);
 ```
 void MyProtocolPlugin::disconnected(qint32 connectionId)
 {
-   // Disconnected
+   qDebug() << "Connection" << connectionId << "broke";
 }
 ```
