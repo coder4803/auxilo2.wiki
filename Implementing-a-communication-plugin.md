@@ -1,17 +1,20 @@
 # Interface to protocol plugin
 
-This chapter describes interface between communication and protocol plugin.
+This chapter describes interface that communication plugin provides for protocol plugin.
+Every communication plugin must implement several methods and provide few signals to fulfill interface requirements. Requirements are listed below:
 
-**Protocol -> communication**  
-- [Replying if connection is up](#reply-if-connection-is-up)  
-- [Handling data poll](#handling-data-poll)  
-- [Delivering data to device](#delivering-data-to-device)
-- [Report when connection is established](#report-when-connection-is-established)
-- [Report when connection breaks](#report-when-connection-breaks)
-- [Delivering data from device](#delivering-data-from-device)
+**Methods:**  
+- [isConnected()](#isconnected) - Returns if connection is up.  
+- [readData()](#readdata) - Triggers data reading.  
+- [sendData](#senddata) - Sends data to device.
+
+**Signals:**  
+- [connected()](#connected) - Reports when connection is established.  
+- [disconnected()](#disconnected) - Reports when connection breaks.  
+- [dataReceived()](#datareceived) - Reports about data received from the device.
 
 ***
-## Replying if connection is up
+## isConnected()
 ```
 bool isConnected(qint32 connectionId = -1) const;
 ```
@@ -36,18 +39,58 @@ bool MyCommunicationPlugin::isConnected(qint32 connectionId)
    return false;
 }
 ```
+***
+## readData()
+```
+void readData(qint32 connectionId = -1);
+```
+**Description:**  
+
+This method should trigger data reading from the device. Data must be returned with [dataReceived()](#datareceived) signal. Note that this method might be deprecated soon!
+
+**Parameters:**  
+1. connectionId: Connection ID.
+
+**Example:**
+```
+void MyCommunicationPlugin::readData(qint32 connectionId)
+{
+   if (m_connections.contains(connectionId)) {
+      QByteArray data = m_connections.value(connectionId).readFromDevice();
+      emit dataReceived(data, connectionId);
+   }
+}
+```
+***
+## sendData()
+```
+bool sendData(const QByteArray& data, qint32 connectionId = -1);
+```
+**Description:**  
+
+This method should send data to the device. Plugins does not have to ensure that data is transferred to the device. Although method should return false if error occurs.
+
+**Parameters:**  
+1. data: Data to send.
+2. connectionId: Connection ID.
+
+**Example:**
+```
+bool MyCommunicationPlugin::sendData(const QByteArray& data,
+                                     qint32 connectionId)
+{
+   if (m_connections.contains(connectionId)) {
+      return m_connections.value(connectionId).sendToDevice();
+   }
+
+   return false;
+}
+```
+***
+## connected()
 
 ***
-## Handling data poll
+## disconnected()
 
 ***
-## Delivering data to device
-
-***
-## Report when connection is established
-
-***
-## Report when connection breaks
-
-***
-## Delivering data from device
+## dataReceived()
