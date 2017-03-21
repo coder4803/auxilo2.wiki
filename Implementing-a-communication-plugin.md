@@ -88,9 +88,51 @@ bool MyCommunicationPlugin::sendData(const QByteArray& data,
 ```
 ***
 ## connected()
+```
+void connected(qint32 connectionId);
+```
+**Description:**  
 
+This signal must be emitted whenever a connection establishes (or re-establishes). This must be done separately for each connection id.
+
+**Parameters:**  
+1. connectionId: Connection ID.
+
+**Example:**
+```
+emit connected(connectionId);
+```
 ***
 ## disconnected()
+```
+void disconnected(qint32 connectionId);
+```
+**Description:**  
 
+This signal must be emitted whenever a connection breaks. This must be done separately for each connection id.
+
+**Parameters:**  
+1. connectionId: Connection ID.
+
+**Example:**
+```
+emit disconnected(connectionId);
+```
 ***
 ## dataReceived()
+```
+void dataReceived(QByteArray data,
+                  qint32 connectionId);
+```
+**Description:**  
+
+This signal must be emitted whenever data is received from a device. Received data is passed through data-parameter.
+
+**Parameters:**  
+1. data: Received data.
+2. connectionId: Connection ID.
+
+**Example:**
+```
+emit dataReceived(data, connectionId);
+```
