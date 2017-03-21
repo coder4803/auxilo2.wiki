@@ -14,8 +14,8 @@ Core component consists of several sub components.
 # Plugins
 There are different plugin types which can be used to extend Auxilo II functionality.
 
-1. Connection
-2. Protocol
+1. [Protocol](https://github.com/coder4803/auxilo2/wiki/Implementing-a-protocol-plugin)
+2. [Communication](https://github.com/coder4803/auxilo2/wiki/Implementing-a-communication-plugin)
 
 # User interfaces
 Auxilo II has different user interface components.
