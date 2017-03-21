@@ -24,11 +24,10 @@ This function should return true if connection is valid and up for specific conn
 
 **Return value:**  
 
-True if connection id is valid and connection is established. Otherwise method returns false.
-
+True if connection id is valid and connection is established. Otherwise method should return false.
 **Example:**
 ```
-void MyCommunicationPlugin::isConnected(qint32 connectionId)
+bool MyCommunicationPlugin::isConnected(qint32 connectionId)
 {
    if (m_connections.contains(connectionId)) {
       return m_connections.value(connectionId).online;
