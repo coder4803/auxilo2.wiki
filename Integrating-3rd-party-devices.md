@@ -12,4 +12,4 @@ Chain from Auxilo core to 3rd party device is as follows:
 _Auxilo Core_ <-> _Interface instance_ <-> **Protocol plugin** <-> **Communication plugin** <-> _3rd party device_
 
 1. [Implementing a protocol plugin](https://github.com/coder4803/auxilo2/wiki/Implementing-a-protocol-plugin)
-2. Implementing a communication plugin
+2. [Implementing a communication plugin](https://github.com/coder4803/auxilo2/wiki/Implementing-a-communication-plugin)
